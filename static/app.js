@@ -39,6 +39,13 @@ function esc(s) {
   return div.innerHTML;
 }
 
+/* Minimal inline Markdown: escape HTML, then render *...* spans as <em>,
+   including inside mixed-text paragraphs ("il répond *il croise les bras* et
+   continue"). No pairing across newlines; lone asterisks stay literal. */
+function mdInline(s) {
+  return esc(s).replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+}
+
 async function loadScenarios() {
   const list = await api("/api/scenarios");
   const cards = $("scenario-cards");
@@ -97,7 +104,12 @@ function setTurn(n) {
 function addMsg(kind, text, who) {
   const div = document.createElement("div");
   div.className = `msg ${kind}`;
-  div.textContent = who ? `${who}: ${text}` : text;
+  const body = who ? `${who}: ${text}` : text;
+  if (kind === "npc") {
+    div.innerHTML = mdInline(body); // nonverbal cues (*...*) as italics
+  } else {
+    div.textContent = body;
+  }
   $("chat").appendChild(div);
   $("chat").scrollTop = $("chat").scrollHeight;
   return div;
@@ -177,7 +189,7 @@ async function showDebrief() {
 
   const outcomeLabel = { success: "Success", rupture: "Rupture", timeout: "Time ran out" }[d.outcome];
   $("debrief-outcome").innerHTML =
-    `<div class="outcome-banner outcome-${d.outcome}">${outcomeLabel}</div><p>${esc(d.epilogue)}</p>`;
+    `<div class="outcome-banner outcome-${d.outcome}">${outcomeLabel}</div><p>${mdInline(d.epilogue)}</p>`;
 
   const ind = $("debrief-indicators");
   ind.innerHTML = "";
@@ -225,7 +237,7 @@ async function showDebrief() {
   piv.innerHTML = "";
   for (const p of d.pivotal_moments) {
     piv.innerHTML += `<div class="pivot"><div class="who">Turn ${p.turn} — You:</div>
-      <p>${esc(p.player)}</p><div class="who">${esc(state.npcName)}:</div><p>${esc(p.npc)}</p></div>`;
+      <p>${esc(p.player)}</p><div class="who">${esc(state.npcName)}:</div><p>${mdInline(p.npc)}</p></div>`;
   }
 
   if (d.narrative) {
