@@ -78,6 +78,7 @@ $("modal-start").onclick = async () => {
     setTurn(0);
     $("briefing-modal").classList.add("hidden");
     $("session-error").classList.add("hidden");
+    unlockSession();
     show("session");
     $("chat-input").focus();
   } catch (e) {
@@ -121,18 +122,51 @@ $("chat-form").onsubmit = async (ev) => {
     addMsg("npc", r.npc_message);
     setTurn(r.turn);
     if (r.ended) {
+      lockSession();
       addMsg("system", "The conversation has ended. Preparing debrief…");
-      await showDebrief();
+      await openDebrief(); // never throws; retries itself on failure
+      return;
     }
   } catch (e) {
     pending.remove();
     $("session-error").textContent = e.message;
     $("session-error").classList.remove("hidden");
   } finally {
-    $("chat-send").disabled = false;
-    input.focus();
+    if (!sessionLocked) {
+      $("chat-send").disabled = false;
+      input.focus();
+    }
   }
 };
+
+let sessionLocked = false;
+
+function lockSession() {
+  sessionLocked = true;
+  $("chat-send").disabled = true;
+  $("chat-input").disabled = true;
+}
+
+function unlockSession() {
+  sessionLocked = false;
+  $("chat-send").disabled = false;
+  $("chat-input").disabled = false;
+}
+
+/* Transition to debrief, guaranteed: on failure, offer a retry button
+   instead of stranding the player on the session screen. */
+async function openDebrief() {
+  try {
+    await showDebrief();
+  } catch (e) {
+    const div = addMsg("system", `Could not load the debrief (${e.message}). `);
+    const btn = document.createElement("button");
+    btn.className = "btn-primary";
+    btn.textContent = "Retry debrief";
+    btn.onclick = () => { div.remove(); openDebrief(); };
+    div.appendChild(btn);
+  }
+}
 
 /* ---------------- debrief ---------------- */
 
@@ -156,26 +190,36 @@ async function showDebrief() {
     </div>`;
   }
 
-  if (chart) chart.destroy();
-  const turns = [0, ...d.state_curves.turns];
-  const series = (name, color) => ({
-    label: name,
-    data: [d.initial_state[name], ...d.state_curves[name]],
-    borderColor: color,
-    tension: 0.25,
-  });
-  chart = new Chart($("state-chart"), {
-    type: "line",
-    data: {
-      labels: turns,
-      datasets: [
-        series("trust", "#2b7e4c"),
-        series("stress", "#c9a84c"),
-        series("hostility", "#9c2018"),
-      ],
-    },
-    options: { scales: { y: { min: 0, max: 100 } } },
-  });
+  // Chart rendering must never block the debrief transition
+  // (e.g. Chart.js CDN unreachable offline).
+  try {
+    if (typeof Chart === "undefined") throw new Error("Chart.js not loaded");
+    if (chart) chart.destroy();
+    const turns = [0, ...d.state_curves.turns];
+    const series = (name, color) => ({
+      label: name,
+      data: [d.initial_state[name], ...d.state_curves[name]],
+      borderColor: color,
+      tension: 0.25,
+    });
+    chart = new Chart($("state-chart"), {
+      type: "line",
+      data: {
+        labels: turns,
+        datasets: [
+          series("trust", "#2b7e4c"),
+          series("stress", "#c9a84c"),
+          series("hostility", "#9c2018"),
+        ],
+      },
+      options: { scales: { y: { min: 0, max: 100 } } },
+    });
+  } catch (e) {
+    $("state-chart").insertAdjacentHTML(
+      "beforebegin",
+      `<p class="evidence">Chart unavailable (${esc(e.message)}). Raw curves are in the JSON export.</p>`
+    );
+  }
 
   const piv = $("debrief-pivotal");
   piv.innerHTML = "";
