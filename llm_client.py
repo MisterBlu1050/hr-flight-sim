@@ -55,6 +55,7 @@ def npc_reply(messages: list[dict]) -> str:
             "model": LLM_MODEL,
             "temperature": 0.7,
             "max_tokens": 1024,
+            "reasoning_effort": "none",
             "messages": messages,
         }
     )
@@ -67,6 +68,7 @@ def free_text(messages: list[dict]) -> str:
             "model": LLM_MODEL,
             "temperature": 0.0,
             "max_tokens": 1024,
+            "reasoning_effort": "none",
             "messages": messages,
         }
     )

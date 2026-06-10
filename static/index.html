@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Orac</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="screen-home" class="screen">
+  <header><h1>Gold Orac</h1><p class="tagline">HR flight simulator — difficult conversations in the AI era</p></header>
+  <div id="scenario-cards" class="cards"></div>
+  <div id="briefing-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <div id="modal-briefing"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn-secondary">Back</button>
+        <button id="modal-start" class="btn-primary">Start session</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSION -->
+<section id="screen-session" class="screen hidden">
+  <header class="session-header">
+    <h2 id="session-title"></h2>
+    <span id="turn-counter"></span>
+  </header>
+  <details id="briefing-panel">
+    <summary>Briefing</summary>
+    <div id="session-briefing"></div>
+  </details>
+  <div id="chat" class="chat"></div>
+  <form id="chat-form" class="chat-form">
+    <textarea id="chat-input" rows="2" placeholder="Your message…" required></textarea>
+    <button type="submit" id="chat-send" class="btn-primary">Send</button>
+  </form>
+  <div id="session-error" class="error hidden"></div>
+</section>
+
+<!-- DEBRIEF -->
+<section id="screen-debrief" class="screen hidden">
+  <header><h2>Debrief</h2></header>
+  <div id="debrief-outcome" class="debrief-block"></div>
+  <div class="debrief-block"><h3>Competency assessment</h3><div id="debrief-indicators"></div></div>
+  <div class="debrief-block"><h3>Hidden state over time</h3><canvas id="state-chart"></canvas></div>
+  <div class="debrief-block"><h3>Pivotal moments</h3><div id="debrief-pivotal"></div></div>
+  <div id="debrief-narrative-block" class="debrief-block hidden"><h3>Coach's note</h3><p id="debrief-narrative"></p></div>
+  <div class="modal-actions">
+    <button id="export-btn" class="btn-secondary">Export session JSON</button>
+    <button id="home-btn" class="btn-primary">Back to scenarios</button>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
