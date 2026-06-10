@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/.../hr-flight-sim/scenario.schema.json",
+  "title": "Gold Orac — Scenario Definition",
+  "description": "Contract between scenario content (authored by hand) and the game engine. The engine must treat any file validating against this schema as playable. Competency referential is agnostic: indicators carry a 'source' field (e.g. 'VO-2.1' for Competentiewoordenboek Vlaamse Overheid v2.1, 'AI-1.1' for the AI addendum).",
+  "type": "object",
+  "required": ["meta", "player_briefing", "npc", "beats", "endings", "scoring"],
+  "properties": {
+
+    "meta": {
+      "type": "object",
+      "required": ["id", "title", "language", "version", "target_turns"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+        "title": { "type": "string" },
+        "language": { "type": "string", "enum": ["fr", "en", "nl"] },
+        "version": { "type": "string" },
+        "target_turns": {
+          "type": "object",
+          "description": "Soft min / hard max of player turns (B2: 12-20).",
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 4 },
+            "max": { "type": "integer", "maximum": 30 }
+          }
+        }
+      }
+    },
+
+    "player_briefing": {
+      "type": "object",
+      "description": "What the player sees before the session starts.",
+      "required": ["role", "objective", "context"],
+      "properties": {
+        "role": { "type": "string", "description": "Who the player is (e.g. 'HR Business Partner')." },
+        "objective": { "type": "string", "description": "Success condition in plain language. Mirrors endings.success." },
+        "context": { "type": "string", "description": "Situation briefing, 100-250 words. Everything the player is entitled to know." },
+        "documents": {
+          "type": "array",
+          "description": "Optional in-world documents (an email, an evaluation excerpt) shown in the briefing.",
+          "items": {
+            "type": "object",
+            "required": ["title", "content"],
+            "properties": { "title": { "type": "string" }, "content": { "type": "string" } }
+          }
+        }
+      }
+    },
+
+    "npc": {
+      "type": "object",
+      "required": ["name", "persona", "initial_state", "hidden_agenda"],
+      "properties": {
+        "name": { "type": "string" },
+        "persona": {
+          "type": "string",
+          "description": "System-prompt material: background, personality, speech style, what they know. 150-400 words. Written in second person addressed to the model ('You are...')."
+        },
+        "hidden_agenda": {
+          "type": "string",
+          "description": "What the NPC wants but will not say unprompted. Injected into the NPC prompt, never shown to the player."
+        },
+        "initial_state": {
+          "$ref": "#/$defs/npc_state",
+          "description": "B3: starting values of the three hidden state variables."
+        },
+        "state_dynamics": {
+          "type": "string",
+          "description": "Author guidance for the state-update rubric: what raises/lowers each variable for THIS character (e.g. 'jargon and legalese raise hostility; acknowledging her 20 years lowers it'). Used by the engine's state-update LLM call."
+        }
+      }
+    },
+
+    "beats": {
+      "type": "array",
+      "description": "B1 hybrid loop: mandatory events the engine injects. Order matters. Each beat is the anchor for scoring (C2).",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "trigger", "npc_instruction", "scored_indicators"],
+        "properties": {
+          "id": { "type": "string" },
+          "trigger": {
+            "type": "object",
+            "description": "When the beat fires. A turn trigger fires at/after the given player turn. A state trigger fires when the threshold matches, with optional fallback_turn_gte if the threshold has not matched by that turn.",
+            "properties": {
+              "turn_gte": { "type": "integer", "description": "Fire at/after this player turn if not yet fired." },
+              "fallback_turn_gte": { "type": "integer", "description": "For state_threshold triggers only: fire at/after this player turn if the state threshold has not fired first." },
+              "state_threshold": {
+                "type": "object",
+                "description": "Fire when a state variable crosses a value.",
+                "required": ["variable", "operator", "value"],
+                "properties": {
+                  "variable": { "type": "string", "enum": ["trust", "stress", "hostility"] },
+                  "operator": { "type": "string", "enum": ["gte", "lte"] },
+                  "value": { "type": "number" }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "required": ["turn_gte"],
+                "not": {
+                  "anyOf": [
+                    { "required": ["state_threshold"] },
+                    { "required": ["fallback_turn_gte"] }
+                  ]
+                }
+              },
+              {
+                "required": ["state_threshold"],
+                "not": { "required": ["turn_gte"] }
+              }
+            ],
+            "minProperties": 1,
+            "maxProperties": 2
+          },
+          "npc_instruction": {
+            "type": "string",
+            "description": "Injected into the NPC prompt for this turn: what the NPC reveals/does (the revelation, the escalation, the opening)."
+          },
+          "scored_indicators": {
+            "type": "array",
+            "description": "Which competency indicators the player's REACTION to this beat is scored against.",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": { "type": "string", "description": "Indicator id referencing scoring.indicators[].id" }
+          },
+          "scoring_window_turns": {
+            "type": "integer",
+            "default": 2,
+            "description": "How many player turns after the beat fires are evaluated."
+          }
+        }
+      }
+    },
+
+    "endings": {
+      "type": "object",
+      "description": "B4: three exits.",
+      "required": ["success", "rupture", "timeout"],
+      "properties": {
+        "success": {
+          "type": "object",
+          "required": ["condition", "epilogue"],
+          "properties": {
+            "condition": {
+              "type": "string",
+              "description": "Closed-rubric criterion evaluated by the judge LLM at each turn after the last beat (e.g. 'the NPC has explicitly accepted the outplacement meeting')."
+            },
+            "epilogue": { "type": "string" }
+          }
+        },
+        "rupture": {
+          "type": "object",
+          "required": ["state_threshold", "epilogue"],
+          "properties": {
+            "state_threshold": {
+              "type": "object",
+              "required": ["variable", "operator", "value"],
+              "properties": {
+                "variable": { "type": "string", "enum": ["trust", "stress", "hostility"] },
+                "operator": { "type": "string", "enum": ["gte", "lte"] },
+                "value": { "type": "number" }
+              }
+            },
+            "epilogue": { "type": "string", "description": "Shown when the NPC walks out." }
+          }
+        },
+        "timeout": {
+          "type": "object",
+          "required": ["epilogue"],
+          "properties": { "epilogue": { "type": "string", "description": "Shown at meta.target_turns.max." } }
+        }
+      }
+    },
+
+    "scoring": {
+      "type": "object",
+      "required": ["indicators"],
+      "properties": {
+        "indicators": {
+          "type": "array",
+          "description": "C1/C2: 3-5 indicators per scenario, each with a closed 3-level rubric. Referential-agnostic via 'source'.",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "source", "label", "rubric"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+              "source": {
+                "type": "string",
+                "description": "Referential identifier, e.g. 'VO-2.1' or 'AI-1.1', plus the official competency code.",
+                "examples": ["VO-2.1/inleving", "AI-1.1/ai-geletterdheid-N2"]
+              },
+              "label": { "type": "string" },
+              "rubric": {
+                "type": "object",
+                "description": "Closed rubric: explicit, observable criteria per level. The judge LLM receives ONLY these criteria and the transcript window — no free-form judgment.",
+                "required": ["level_1", "level_2", "level_3"],
+                "properties": {
+                  "level_1": { "type": "string", "description": "Insufficient — observable behaviors." },
+                  "level_2": { "type": "string", "description": "Adequate — observable behaviors." },
+                  "level_3": { "type": "string", "description": "Strong — observable behaviors." }
+                }
+              }
+            }
+          }
+        },
+        "debrief_narrative_prompt": {
+          "type": "string",
+          "description": "C3: optional scenario-specific guidance for the generated debrief paragraph. If absent, engine uses its generic template."
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "npc_state": {
+      "type": "object",
+      "required": ["trust", "stress", "hostility"],
+      "properties": {
+        "trust": { "type": "number", "minimum": 0, "maximum": 100 },
+        "stress": { "type": "number", "minimum": 0, "maximum": 100 },
+        "hostility": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}

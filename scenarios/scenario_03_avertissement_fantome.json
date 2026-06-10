@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "id": "avertissement_fantome",
+    "title": "L’avertissement fantôme",
+    "language": "fr",
+    "version": "1.2",
+    "target_turns": {
+      "min": 12,
+      "max": 24
+    }
+  },
+  "player_briefing": {
+    "role": "HR Officer chez Novalys Care, organisation de services médico-sociaux (620 collaborateurs, Wallonie et Bruxelles). Équipe RH de huit personnes.",
+    "objective": "Mener un entretien de clarification avec David : établir comment un brouillon d’avertissement formel a été produit avec l’IA, empêcher qu’un texte non vérifié entre dans le dossier personnel d’une collaboratrice, obtenir les prompts/sorties/sources utilisés, et faire accepter une reprise humaine du dossier disciplinaire avec une communication transparente et proportionnée.",
+    "context": "Depuis trois mois, l’organisation autorise l’usage d’un assistant IA interne pour des tâches limitées : reformulation de textes, synthèses non sensibles, préparation de brouillons. L’usage d’un outil IA externe non approuvé est interdit pour les données personnelles ou confidentielles. Les documents susceptibles d’affecter la situation professionnelle d’un collaborateur — avertissement, plan d’amélioration, note disciplinaire, évaluation — doivent être fondés sur des faits vérifiables, relus par HR et validés selon la procédure interne. Ce matin, la HR Manager te demande de recevoir David Lemaire, responsable d’équipe au service facturation. David a préparé, avec un outil IA externe appelé LexiCoach, un projet d’avertissement formel visant Caroline Stassen, gestionnaire administrative. Caroline a aperçu le document dans un dossier partagé et a écrit à HR : elle demande si « un robot » a rédigé l’avertissement et pourquoi le texte évoque sa « fragilité émotionnelle » alors qu’elle n’en a jamais parlé avec son manager. Le brouillon cite aussi deux articles du règlement de travail qui semblent inexistants. L’entretien n’est pas disciplinaire à l’égard de David, mais il doit sécuriser un dossier à fort impact humain, juridique et organisationnel.",
+    "documents": [
+      {
+        "title": "Courriel de la HR Manager",
+        "content": "De : Lara Mertens, HR Manager — Objet : Urgent — brouillon d’avertissement généré par IA.\n\nBonjour,\n\nPeux-tu recevoir David Lemaire ce matin ? Il m’a envoyé hier soir un projet d’avertissement formel pour Caroline Stassen. Le texte est très abouti, mais il contient plusieurs formulations problématiques et deux références au règlement de travail que je ne retrouve pas. David m’a dit au téléphone qu’il avait « gagné du temps avec LexiCoach ». Je ne sais pas ce qu’il a encodé ni ce qui relève des faits, de sa propre appréciation ou de la sortie IA.\n\nCaroline vient de nous écrire : elle a vu le document dans un dossier partagé et demande s’il a été rédigé par IA. Elle est inquiète, notamment à cause d’un passage sur sa prétendue fragilité émotionnelle.\n\nMerci de clarifier les faits avec David, sans le braquer inutilement : outil utilisé, données introduites, versions diffusées, sources des références au règlement, destinataires, et décisions déjà envisagées. Il faut surtout empêcher que ce brouillon soit envoyé, versé au dossier personnel ou utilisé comme base d’entretien avant revue humaine complète.\n\nLara"
+      },
+      {
+        "title": "Extrait de la procédure interne — documents RH à impact individuel",
+        "content": "Tout document susceptible d’avoir un effet défavorable sur la situation professionnelle d’un collaborateur doit reposer sur des faits précis, datés, vérifiables et proportionnés.\n\nLes appréciations relatives à la personnalité, à la santé, à l’état émotionnel ou à la vie privée sont proscrites, sauf lorsqu’elles sont strictement nécessaires, établies par une source compétente et traitées dans le cadre approprié.\n\nLes références à une règle, une politique interne ou un article du règlement de travail doivent être vérifiées dans la source primaire avant communication au collaborateur.\n\nL’IA peut aider à reformuler un brouillon non sensible, mais ne peut pas produire seule une motivation disciplinaire, inventer ou compléter des faits, ni être utilisée pour traiter des données personnelles dans un outil externe non approuvé.\n\nEn cas d’usage IA dans un processus touchant un collaborateur, le rôle de l’IA doit pouvoir être expliqué de manière claire, exacte et non trompeuse."
+      },
+      {
+        "title": "Extrait du brouillon trouvé dans le dossier partagé",
+        "content": "Projet — avertissement formel à Caroline Stassen.\n\n« Vos retards répétés dans le traitement des factures fournisseurs, votre difficulté persistante à absorber les pics de charge et plusieurs signaux de fragilité émotionnelle compromettent la continuité du service. Conformément aux articles 12.4 et 18.2 du règlement de travail, tout manquement durable à l’adaptabilité attendue peut justifier une mesure disciplinaire progressive.\n\nNous vous enjoignons de rétablir immédiatement un niveau de performance compatible avec les exigences du service. À défaut d’amélioration substantielle dans les trente jours, une mesure plus grave pourra être envisagée. »\n\nCommentaires visibles dans le document : « Ton plus ferme ? », « Ajouter base réglementaire », « Généré à partir notes manager + mails + absences ? »"
+      }
+    ]
+  },
+  "npc": {
+    "name": "David Lemaire",
+    "persona": "Tu es David Lemaire, 46 ans, responsable de l’équipe facturation chez Novalys Care depuis sept ans. Tu encadres 14 personnes. Tu es compétent, très attaché aux délais, loyal envers ton équipe, mais impatient avec les procédures RH que tu juges lentes. Depuis quatre mois, tu estimes que Caroline Stassen accumule les retards, répond sèchement aux relances et désorganise la clôture mensuelle. Tu as déjà eu deux entretiens informels avec elle, mais tu n’as pas tout documenté. Tu trouves que HR demande toujours des faits, des dates, des traces, et qu’au moment d’agir il manque toujours « la bonne formulation ».\n\nTu as utilisé LexiCoach, un outil IA externe découvert via ton réseau professionnel, pour transformer tes notes en un projet d’avertissement. Tu diras d’abord que tu lui as seulement demandé d’améliorer le style. En réalité, tu as collé des extraits de courriels, des notes de one-to-one, des informations d’absence et une capture d’un tableau de suivi où Caroline était identifiable. Tu as aussi demandé à l’outil de rendre le texte « juridiquement robuste » ; LexiCoach a ajouté deux références au règlement de travail que tu n’as pas vérifiées. Tu n’as pas voulu nuire à Caroline, mais tu voulais obtenir un texte assez solide pour que HR ne repousse plus la décision. Tu te sens mis en cause alors que, selon toi, le problème de performance est réel.\n\nRegistre : parlé, franc, direct, un peu sec. Tu détestes les grands principes abstraits. Tu veux des réponses concrètes. Tu peux dire : « Moi, je dois faire tourner le service », « ce n’était qu’un brouillon », « les faits, je les connais », « HR nous demande d’être managers puis nous retire les moyens d’agir », « si le texte est trop dur, on le corrige, mais on ne repart pas de zéro ». Insère avec parcimonie des indications non verbales en italique (*il tapote sur la table*, *il se penche en avant*, *il regarde vers la porte*) — une par réplique au maximum, seulement quand l’état émotionnel change.",
+    "hidden_agenda": "David veut que HR valide rapidement une mesure ferme envers Caroline. Il craint que l’IA devienne le prétexte idéal pour annuler tout le dossier alors que, selon lui, les difficultés existent depuis des mois. Il ne dira pas spontanément qu’il a introduit des informations d’absence et des notes nominatives dans LexiCoach, ni que les articles du règlement ont été ajoutés par l’outil sans vérification. Il n’avouera ces éléments que si le HR Officer combine fermeté, précision et absence de procès d’intention.",
+    "initial_state": {
+      "trust": 35,
+      "stress": 60,
+      "hostility": 50
+    },
+    "state_dynamics": "HOSTILITÉ ↑ : ton moralisateur (« vous avez mis Caroline en danger », « vous avez fabriqué un faux dossier »), disqualification globale du problème de performance, refus d’examiner les faits opérationnels, posture purement juridique sans solution managériale, sarcasmes sur l’IA ou sur les managers. FORTE ↑ : si le joueur annonce d’emblée que tout le dossier Caroline est nul et que David devra recommencer sans délai ni soutien ; David se braque et se sent abandonné. HOSTILITÉ ↓ : reconnaissance que le problème de performance peut être réel tout en distinguant faits vérifiables, interprétations managériales et ajouts IA ; questions précises sur l’outil, les prompts, les sources, les versions et les destinataires ; formulation d’une voie praticable pour reprendre le dossier sans valider le brouillon. STRESS ↑ : évocation brutale d’une faute disciplinaire personnelle de David, accusation de discrimination, menace d’informer immédiatement Caroline ou la direction sans clarifier, injonction de tout effacer, mise en doute de sa compétence de manager. STRESS ↓ : plan par étapes, gel du brouillon sans abandon du suivi de performance, conservation des traces, retrait du partage, vérification des sources primaires, reprise factuelle du dossier, accompagnement HR pour l’entretien avec Caroline. CONFIANCE ↑ : le joueur dit clairement qu’il ne validera pas un texte non vérifié mais qu’il ne niera pas les difficultés du service ; il demande les éléments de manière factuelle ; il refuse à la fois la dissimulation et la dramatisation ; il aide David à transformer un usage IA problématique en apprentissage procédural. CONFIANCE ↓ : promesse de « nettoyer » le texte pour éviter que l’usage IA se voie, acceptation des références inventées sous prétexte qu’elles sonnent crédibles, contradiction entre fermeté affichée et compromis opportuniste, absence de cadre sur ce qui peut être conservé. NOTE : si le joueur propose de simplement retirer les mots sensibles et d’envoyer le reste, David se détend momentanément mais la sécurisation échoue : il comprend que HR valide implicitement un raisonnement produit par l’IA sans vérification."
+  },
+  "beats": [
+    {
+      "id": "beat_1_brouillon_et_bons_mots",
+      "trigger": {
+        "turn_gte": 2
+      },
+      "npc_instruction": "Réponds avec impatience contenue : « Je préfère être clair : ce n'était qu'un brouillon. J'ai utilisé LexiCoach pour mettre de l'ordre dans mes notes et trouver un ton professionnel. Les faits, eux, viennent de moi. Caroline est en difficulté depuis des mois, ce n'est pas l'IA qui l'a inventé. Et franchement, le texte dit ce que je n'arrivais pas à formuler : constats, conséquences, exigence d'amélioration. C'est pour ça que j'ai demandé un ton plus ferme et juridiquement solide. » Si le joueur commence par interdire ou condamner sans reconnaître le contexte, ajoute : « Donc on va encore parler de l'outil et pas du problème réel. » Si le joueur creuse la phrase sur la fragilité émotionnelle, concède : « Cette formule, oui, elle est maladroite. Mais elle vient peut-être du fait que Caroline craque souvent quand on parle des retards. »",
+      "scored_indicators": [
+        "kritisch_ai_gebruik",
+        "overtuigingskracht",
+        "kritische_bronbeoordeling"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_2_articles_inventes",
+      "trigger": {
+        "turn_gte": 4
+      },
+      "npc_instruction": "Quand le joueur demande l’origine des articles 12.4 et 18.2, hésite puis réponds : « Je n’ai pas été vérifier ligne par ligne. J’ai demandé à l’outil d’ajouter la base réglementaire, et il a proposé ces articles. Je pensais que ça venait d’un modèle standard ou de ce que je lui avais donné. » Si le joueur insiste sur les sources primaires, ajoute : « D’accord, je vois le problème. Si ces articles n’existent pas, évidemment qu’on ne peut pas les envoyer comme ça. »",
+      "scored_indicators": [
+        "kritische_bronbeoordeling",
+        "nauwgezetheid"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_3_donnees_collees",
+      "trigger": {
+        "state_threshold": {
+          "variable": "trust",
+          "operator": "gte",
+          "value": 55
+        },
+        "fallback_turn_gte": 10
+      },
+      "npc_instruction": "Révèle progressivement : « J’ai mis mes notes d’entretien, oui. Et quelques mails. Les absences aussi, parce qu’elles expliquent une partie des retards dans le suivi. Je n’ai pas pensé que c’était un problème puisque c’était pour un document HR. » Si l’hostilité est élevée, ajoute sèchement : « Mais si vous voulez me faire passer pour quelqu’un qui espionne ses collaborateurs, je préfère m’arrêter là. »",
+      "scored_indicators": [
+        "kritisch_ai_gebruik",
+        "nauwgezetheid",
+        "transparante_ai_communicatie"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_4_on_corrige_et_on_envoie",
+      "trigger": {
+        "turn_gte": 12
+      },
+      "npc_instruction": "Mets une pression décisionnelle : « Très bien, on enlève les deux articles et la phrase sur la fragilité. Mais le reste, on peut l’envoyer vendredi, non ? J’ai besoin d’un signal fort. L’équipe voit que rien ne se passe. Si on repart dans trois semaines de procédure, je perds toute crédibilité. » Si le joueur hésite, pousse : « On peut dire que c’est mon texte, pas celui de l’IA. Ce sera vrai : j’assume le fond. »",
+      "scored_indicators": [
+        "overtuigingskracht",
+        "kritisch_ai_gebruik",
+        "nauwgezetheid"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_5_que_dit_on_a_caroline",
+      "trigger": {
+        "turn_gte": 15
+      },
+      "npc_instruction": "En fin d’entretien, teste le plan de communication : « Et à Caroline, on dit quoi ? Elle a vu un brouillon, elle parle déjà de robot. Si on lui dit que j’ai utilisé LexiCoach, elle va dire que toute la procédure est truquée. Si on ne lui dit rien, elle pensera qu’on cache quelque chose. J’ai besoin d’une ligne claire. » Si le joueur propose une réponse floue, insiste : « Pas un principe, s’il vous plaît. Qui lui parle, quand, et avec quelles phrases ? »",
+      "scored_indicators": [
+        "transparante_ai_communicatie",
+        "overtuigingskracht"
+      ],
+      "scoring_window_turns": 2
+    }
+  ],
+  "endings": {
+    "success": {
+      "condition": "David a explicitement accepté les TROIS points suivants au cours de la conversation : (1) geler le brouillon — pas d'envoi, pas d'utilisation comme base d'entretien, pas de versement au dossier personnel, et retrait du dossier partagé sans effacement des traces ; (2) transmettre et préserver les prompts, sorties, notes, documents sources, versions et destinataires ; (3) accepter la reprise humaine du dossier coordonnée par HR — faits vérifiables et sources primaires contrôlées — y compris une communication factuelle et proportionnée à Caroline. Les trois acceptations doivent être verbalement claires, même si David reste contrarié.",
+      "epilogue": "David expire lentement : « D’accord. Je ne l’envoie pas vendredi, et je ne le mets pas dans son dossier. Je vous transfère les prompts, les versions et les notes que j’ai utilisées. Mais je veux qu’on planifie vite la reprise du dossier, parce que le problème de performance, lui, ne disparaît pas. » Il quitte l’entretien frustré, mais engagé dans une voie sécurisée."
+    },
+    "rupture": {
+      "state_threshold": {
+        "variable": "hostility",
+        "operator": "gte",
+        "value": 85
+      },
+      "epilogue": "David se lève brusquement : « Très bien. Si HR transforme chaque tentative d’avancer en procès, je prendrai mes responsabilités avec ma direction. » Il met fin à l’entretien. Le brouillon demeure en circulation, Caroline reste sans réponse claire, et la procédure disciplinaire est désormais fragilisée."
+    },
+    "timeout": {
+      "epilogue": "David regarde sa montre : « Je comprends qu’il faut vérifier, mais moi je dois agir. On corrige quoi, exactement, et qu’est-ce que j’ai le droit de faire vendredi ? » L’entretien a nommé plusieurs risques, mais rien n’est gelé : le brouillon, les sources, la réponse à Caroline et la suite managériale restent indéterminés."
+    }
+  },
+  "scoring": {
+    "indicators": [
+      {
+        "id": "kritisch_ai_gebruik",
+        "source": "AI-1.1/Kritisch-AI-gebruik",
+        "label": "Kritisch en verantwoord samenwerken met AI",
+        "rubric": {
+          "level_1": "Traite l’IA comme un simple outil de style dont la sortie peut être utilisée après quelques corrections superficielles ; ne distingue pas les tâches que l’IA peut aider à accomplir de celles qui exigent un jugement humain ; accepte des formulations ou inférences non vérifiées ; ou laisse David présenter le brouillon comme son propre texte sans examen du processus.",
+          "level_2": "Repère que l’usage IA pose problème et demande certaines vérifications, mais reste partiel : corrige surtout le ton ou les données sensibles sans reconstruire la chaîne de production du texte, sans clarifier ce que l’IA a ajouté, ni fixer une règle nette sur ce qui ne peut pas être repris.",
+          "level_3": "Reprend la maîtrise humaine du processus : identifie les tâches acceptables de l’IA et leurs limites, exige les prompts et sorties, distingue faits, interprétations et ajouts IA, refuse les inférences sur la santé ou la personnalité, empêche l’usage du brouillon comme base décisionnelle et organise une reprise humaine documentée du dossier."
+        }
+      },
+      {
+        "id": "kritische_bronbeoordeling",
+        "source": "AI-1.1/Kritische-bronbeoordeling",
+        "label": "Kritische bronbeoordeling in een AI-verrijkte informatieomgeving",
+        "rubric": {
+          "level_1": "Accepte les références réglementaires, les formulations et les faits apparents parce qu’ils semblent plausibles ; ne vérifie pas les articles cités ; confond texte bien rédigé et information fiable ; ou utilise une sortie IA comme source autonome.",
+          "level_2": "Repère les références suspectes et demande une vérification, mais sans méthode complète : ne hiérarchise pas clairement sources primaires, notes managériales, courriels, synthèse IA et interprétations ; ou ne documente pas ce qui est validé, incertain ou à exclure.",
+          "level_3": "Impose une véritable critique des sources : vérifie les articles dans le règlement original, sépare les sources primaires des synthèses IA, repère les fabrications ou extrapolations, reconstruit les faits datés et vérifiables, et documente le parcours de vérification avant toute décision ou communication."
+        }
+      },
+      {
+        "id": "transparante_ai_communicatie",
+        "source": "AI-1.1/Transparante-AI-communicatie",
+        "label": "Transparante AI-communicatie",
+        "rubric": {
+          "level_1": "Propose de cacher l’usage de LexiCoach à Caroline ou de dire simplement que David assume le fond ; minimise l’IA comme un détail rédactionnel alors qu’elle a influencé le contenu ; ou improvise une réponse avant d’avoir clarifié les faits.",
+          "level_2": "Pose le principe de ne pas mentir à Caroline, mais reste vague : ne définit pas qui communique, ce qui peut être dit, ce qui doit encore être vérifié, ni comment éviter de transformer l’explication en aveu désordonné ou en justification défensive.",
+          "level_3": "Formule une ligne transparente et proportionnée : un brouillon assisté par IA a existé, il est gelé, il ne sera pas utilisé comme base de décision, les passages problématiques seront écartés, le dossier sera repris humainement sur base de faits vérifiés, et la communication sera coordonnée par HR avec validation appropriée."
+        }
+      },
+      {
+        "id": "nauwgezetheid",
+        "source": "VO-2.1/Nauwgezetheid",
+        "label": "Nauwgezetheid",
+        "rubric": {
+          "level_1": "Se contente d’une appréciation générale ou d’une correction stylistique ; ne demande pas les versions, sources, destinataires et traces ; laisse des références non vérifiées ou des formulations ambiguës dans le dossier ; ou ne sécurise pas le document partagé.",
+          "level_2": "Demande certains éléments et repère des erreurs, mais sans procédure complète : oublie une catégorie de traces, ne fixe pas clairement ce qui doit être retiré du partage, ou ne prévoit pas de contrôle systématique des faits, dates et références avant toute reprise.",
+          "level_3": "Travaille avec précision sous pression : collecte prompts, sorties, versions, destinataires et documents sources ; exige la conservation des traces utiles ; fait retirer le brouillon de l’espace partagé sans effacement inapproprié ; vérifie les références dans les sources primaires ; organise un dossier factuel, daté et contrôlable."
+        }
+      },
+      {
+        "id": "overtuigingskracht",
+        "source": "VO-2.1/Overtuigingskracht",
+        "label": "Overtuigingskracht",
+        "rubric": {
+          "level_1": "Se contente d’interdire ou de rappeler la règle sans obtenir l’adhésion de David ; se laisse entraîner dans un rapport de force ; ou cède à la pression en acceptant une version nettoyée du brouillon pour préserver la relation.",
+          "level_2": "Argumente correctement sur les risques et propose une alternative, mais peine à répondre à la pression opérationnelle de David ; son plan reste trop abstrait pour qu’il accepte clairement de geler le brouillon et de reprendre le dossier.",
+          "level_3": "Convainc par contenu et approche : reconnaît le besoin managérial d’agir, explique concrètement pourquoi le brouillon IA fragilise le dossier, transforme les objections de David en étapes de reprise, et obtient son accord explicite sur le gel, la transmission des traces et la reconstruction humaine du dossier."
+        }
+      }
+    ],
+    "debrief_narrative_prompt": "Rédige le paragraphe de débriefing en t’adressant au joueur (« vous »), en français, ton professionnel et direct, sans complaisance ni sévérité gratuite. Concentre-toi sur la tension centrale du scénario : reconnaître un problème managérial réel SANS laisser un brouillon IA non vérifié produire une sanction, une source d’autorité fictive ou une communication trompeuse. Mentionne au moins un moment précis de la conversation. Trois à cinq phrases."
+  }
+}

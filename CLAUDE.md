@@ -1,0 +1,1 @@
+Read SPEC.md before any work. The spec is frozen — no feature additions, no architectural alternatives. Commit after each working increment. Test LLM calls against the live endpoint at http://localhost:11434/v1, model gemma4:26b.

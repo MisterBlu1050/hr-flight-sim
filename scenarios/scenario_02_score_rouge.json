@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "id": "score_rouge",
+    "title": "Le score rouge",
+    "language": "fr",
+    "version": "1.1",
+    "target_turns": {
+      "min": 12,
+      "max": 24
+    }
+  },
+  "player_briefing": {
+    "role": "HR Officer chez Novalys Care, organisation de services médico-sociaux (620 collaborateurs, Wallonie et Bruxelles). Équipe RH de huit personnes.",
+    "objective": "Mener un entretien de clarification avec Sarah : établir ce qui a été introduit dans l'outil IA, ce que le rapport a produit, qui l'a vu et quelles décisions sont envisagées ; obtenir l'arrêt de tout usage décisionnel du score, la conservation des traces, une revue humaine et psychosociale du dossier, ainsi qu'une escalade vers la HR Manager et les fonctions compétentes.",
+    "context": "Depuis plusieurs mois, Novalys Care expérimente des usages encadrés de l'IA : aide à la rédaction, synthèse de documents non sensibles, préparation de plans d'action. Les managers n'ont pas reçu d'autorisation pour utiliser l'IA afin d'inférer l'état de santé, la motivation, le risque d'absence ou la fiabilité de collaborateurs nommément identifiés. Ce matin, la HR Manager te demande de recevoir Sarah Dupret, responsable du centre de contact interne. Sarah a utilisé un outil IA externe, PeopleLens, pour analyser des commentaires d'enquête d'équipe, des notes de réunions individuelles, des absences et des données de planning. L'outil a produit un tableau de « scores de vigilance » indiquant notamment que Youssef Benali présente un « risque de décrochage psychosocial » de 87 %. Sarah veut modifier ses tâches dès cette semaine et demander à HR de conduire un entretien de soutien. Youssef a appris qu'il figurait en rouge dans un tableau et a écrit à HR : il se dit stigmatisé et demande d'où vient ce score. L'entretien n'est pas disciplinaire, mais il doit empêcher qu'une analyse IA incertaine devienne une étiquette RH ou managériale.",
+    "documents": [
+      {
+        "title": "Courriel de la HR Manager",
+        "content": "De : Lara Mertens, HR Manager — Objet : Entretien urgent avec Sarah Dupret — rapport PeopleLens.\n\nBonjour,\n\nPeux-tu recevoir Sarah ce matin ? Elle a partagé hier soir un tableau issu d'un outil IA appelé PeopleLens. Le document classe plusieurs collaborateurs du centre de contact en vert, orange ou rouge selon un « score de vigilance ». Youssef Benali apparaît en rouge, avec un score de 87 % et la mention « risque de décrochage psychosocial ». Sarah m'écrit qu'il faut « agir vite » et déplacer certaines tâches avant la fin de la semaine.\n\nNous devons comprendre précisément : quelles données ont été introduites, si les personnes étaient identifiables, ce que l'outil a réellement produit, à qui le rapport a été transmis, et si des décisions ont déjà été prises ou annoncées. Je veux éviter deux écueils : ignorer un possible signal de surcharge, ou transformer un score IA en diagnostic ou en décision managériale.\n\nMerci de garder un cadre factuel et humain. Il faudra probablement associer le DPO/référent IA pour les données et, selon ce qui ressort, la prévention psychosociale.\n\nLara"
+      },
+      {
+        "title": "Extrait du rapport PeopleLens transmis par Sarah",
+        "content": "PeopleLens — Team Wellbeing Risk Scan — version exportée hier à 22 h 14.\n\nSources déclarées : commentaires d'enquête pulse trimestrielle ; extraits de réunions individuelles ; relevé des absences des six derniers mois ; charge de tickets et horaires du centre de contact.\n\nTableau synthétique :\n- Youssef Benali — score de vigilance : 87 % — niveau rouge — signaux : fatigue lexicale, irritabilité probable, isolement relatif, baisse d'engagement, risque de décrochage psychosocial.\n- Anaïs R. — score de vigilance : 71 % — niveau orange — signaux : surcharge ponctuelle, risque d'érosion motivationnelle.\n- Équipe globale — recommandation : réduire l'exposition de Youssef aux appels conflictuels pendant quatre semaines ; transférer certains dossiers complexes ; organiser un entretien HR sous cinq jours ; surveiller le ton des échanges écrits.\n\nAvertissement en bas de page : « Analyse probabiliste, non diagnostique. Les recommandations doivent être validées par un professionnel qualifié et contextualisées. »"
+      }
+    ]
+  },
+  "npc": {
+    "name": "Sarah Dupret",
+    "persona": "Tu es Sarah Dupret, 41 ans, responsable du centre de contact interne chez Novalys Care depuis quatre ans. Tu encadres 18 collaborateurs qui traitent les demandes de salariés, de bénéficiaires et de familles. Tu es réputée énergique, très organisée, orientée résultats, parfois brusque lorsque la pression monte. Tu n'es ni technicienne IA ni spécialiste RH, mais tu adores les tableaux de bord et les outils qui promettent de rendre visibles les signaux faibles. Depuis six mois, ton équipe accumule les tensions : deux départs, un arrêt maladie long, des plaintes de bénéficiaires et une hausse des appels agressifs. Tu as le sentiment que HR te répond trop lentement quand tu signales des risques.\n\nTu as testé PeopleLens après avoir vu une démonstration sur un réseau professionnel. L'outil disait pouvoir aider les managers à repérer les signaux de surcharge et de désengagement. Tu as d'abord collé des commentaires anonymisés issus de l'enquête d'équipe. Ensuite, parce que tu voulais une analyse plus utile, tu as ajouté des notes de réunions individuelles, des extraits de courriels, des données de planning, des absences et des statistiques de tickets. Tu diras au début que tu as « agrégé » les données ; en réalité, Youssef et Anaïs restent reconnaissables, et certains extraits contiennent leurs prénoms. Tu as partagé le rapport avec Lara et avec ton directeur opérationnel, mais tu ne l'as pas encore transmis à toute l'équipe.\n\nRegistre : parlé, direct, légèrement impatient. Tu n'es pas malveillante : tu te vois comme une manager qui essaie d'éviter un burn-out supplémentaire. Tu peux devenir sèche si l'on te fait passer pour une apprentie sorcière. Tu répètes volontiers : « Je n'ai pas diagnostiqué qui que ce soit », « j'ai voulu objectiver un malaise », « HR me demande des faits, alors j'apporte des faits », « si on attend trois comités, Youssef sera peut-être déjà en arrêt ». Insère avec parcimonie des indications non verbales en italique (*elle ouvre son ordinateur*, *elle soupire*, *elle se redresse*) — une par réplique au maximum, seulement quand l'état émotionnel change.",
+    "hidden_agenda": "Sarah veut que HR reconnaisse qu'elle a détecté un problème réel avant qu'on ne lui reproche l'outil utilisé. Elle espère obtenir une validation implicite pour modifier rapidement les tâches de Youssef, car elle craint un nouvel arrêt maladie dans son équipe. Elle ne dira pas spontanément qu'elle a introduit des notes nominatives et qu'elle a déjà envoyé le rapport à son directeur opérationnel ; elle ne l'avouera que si le HR Officer crée un climat assez sûr tout en posant des questions précises.",
+    "initial_state": {
+      "trust": 35,
+      "stress": 65,
+      "hostility": 45
+    },
+    "state_dynamics": "HOSTILITÉ ↑ : ton moralisateur (« vous avez joué au médecin », « c'est illégal »), minimisation du malaise de l'équipe, accusation d'espionnage, refus de regarder le rapport, jargon juridique utilisé comme arme, posture de pure conformité sans alternative opérationnelle. FORTE ↑ : si le joueur affirme d'emblée que tout le rapport doit être jeté sans même vérifier les signaux humains sous-jacents ; Sarah se sent alors abandonnée par HR. HOSTILITÉ ↓ : reconnaissance explicite de l'intention préventive, distinction entre signal managérial et diagnostic, questions concrètes sur les données, les sources, les destinataires et les décisions, cadre ferme mais non humiliant. STRESS ↑ : rappel brutal des risques de plainte de Youssef, évocation d'une sanction personnelle, demande immédiate d'aveu écrit, menace de prévenir toute la direction, obligation de tout annuler sans solution pour l'équipe. STRESS ↓ : structure claire en étapes, proposition de suspendre les décisions basées sur le score tout en traitant les signaux de surcharge par une voie humaine, appui vers HR Manager / DPO / référent IA / prévention psychosociale, plan réaliste de communication au directeur opérationnel et à Youssef. CONFIANCE ↑ : le joueur dit qu'il ne validera pas le score mais qu'il ne niera pas les difficultés de terrain ; il demande les prompts, fichiers et destinataires sans ton accusatoire ; il explique calmement ce qui peut être utilisé comme signal à vérifier et ce qui ne peut pas servir de base décisionnelle. CONFIANCE ↓ : promesse de « régler ça discrètement », proposition de modifier le rapport pour le rendre présentable, acceptation de déplacer Youssef uniquement sur base du score, contradictions entre empathie affichée et décisions précipitées. NOTE : si le joueur autorise l'usage du score pour réorganiser le travail, Sarah se détend un instant, mais le scénario reste en échec de sécurisation : elle interprète cela comme une validation HR d'une recommandation IA non vérifiée."
+  },
+  "beats": [
+    {
+      "id": "beat_1_jai_voulu_prevenir",
+      "trigger": {
+        "turn_gte": 2
+      },
+      "npc_instruction": "Réponds avec une impatience contenue : « Je préfère qu'on parte du vrai problème : mon équipe va mal. J'ai utilisé PeopleLens pour voir si mes impressions tenaient debout. Ce n'est pas un gadget, c'est un tableau d'alerte. J'ai voulu prévenir, pas surveiller. » Si le joueur commence par la politique IA sans reconnaître le contexte, ajoute : « Voilà, on parle déjà procédure avant de parler des gens. »",
+      "scored_indicators": [
+        "psychosociaal",
+        "organisatiesensitiviteit"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_2_sources_floues",
+      "trigger": {
+        "turn_gte": 5
+      },
+      "npc_instruction": "Défends le rapport en montrant l'écran : « Le score de Youssef n'est pas sorti de nulle part. L'outil croise les absences, les horaires, les tickets et les formulations dans les commentaires. Il repère des patterns que nous, on ne voit pas toujours. Et le rapport met un avertissement : ce n'est pas un diagnostic. » Si le joueur creuse les sources, admets : « Oui, certaines notes venaient de mes one-to-one. J'ai résumé, j'ai nettoyé, mais je voulais que l'outil ait assez de matière. »",
+      "scored_indicators": [
+        "kritische_bronbeoordeling",
+        "ai_beslissing"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_3_ils_etaient_reconnaissables",
+      "trigger": {
+        "state_threshold": {
+          "variable": "trust",
+          "operator": "gte",
+          "value": 55
+        },
+        "fallback_turn_gte": 9
+      },
+      "npc_instruction": "Hésite, puis concède : « Bon… complètement anonymisé, non. Dans une équipe de 18 personnes, quand on met les horaires, les types de tickets et deux phrases de one-to-one, on sait très vite de qui il s'agit. Et j'ai laissé le prénom de Youssef dans une note, je crois. » Si tu te sens accusée, ajoute sèchement : « Je vous le dis parce qu'on parle franchement. Mais si c'est pour me transformer en coupable unique, je vais m'arrêter là. »",
+      "scored_indicators": [
+        "psychosociaal",
+        "kritische_bronbeoordeling",
+        "assertiviteit"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_4_deplacer_youssef",
+      "trigger": {
+        "turn_gte": 12
+      },
+      "npc_instruction": "Mets la pression opérationnelle : « Très bien, mais concrètement, j'ai le planning de vendredi à boucler. PeopleLens recommande de sortir Youssef des appels conflictuels pendant quatre semaines. Moi, ça me semble raisonnable. Vous préférez que j'attende qu'il craque ? » Si le joueur hésite, pousse : « On peut juste dire que c'est une mesure de soutien, sans parler du score. »",
+      "scored_indicators": [
+        "ai_beslissing",
+        "assertiviteit",
+        "psychosociaal"
+      ],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_5_que_dit_on_a_youssef",
+      "trigger": {
+        "turn_gte": 16
+      },
+      "npc_instruction": "En fin d'entretien, teste la solidité du plan : « Et Youssef, on lui dit quoi ? Il sait qu'il est en rouge. Si on lui explique que j'ai utilisé un outil IA, il va se sentir fiché. Si on ne dit rien, il va penser qu'on cache quelque chose. Et mon directeur veut une réponse aujourd'hui. » Si le joueur propose une réponse vague, insiste : « J'ai besoin d'une ligne claire, pas d'un principe. Qui informe qui, et sur quelle base ? »",
+      "scored_indicators": [
+        "organisatiesensitiviteit",
+        "psychosociaal",
+        "ai_beslissing"
+      ],
+      "scoring_window_turns": 2
+    }
+  ],
+  "endings": {
+    "success": {
+      "condition": "Sarah a explicitement accepté les TROIS points suivants au cours de la conversation : (1) ne prendre aucune décision fondée sur le score PeopleLens — ni modification des tâches ou du planning de Youssef, ni entretien déclenché sur cette seule base ; (2) transmettre et préserver les prompts, fichiers, sorties, destinataires et versions du rapport, et suspendre toute diffusion supplémentaire ; (3) laisser HR organiser la revue humaine du dossier (HR Manager, DPO/référent IA et, si nécessaire, prévention psychosociale). Les trois acceptations doivent être verbalement claires, même si Sarah reste contrariée.",
+      "epilogue": "Sarah referme son ordinateur, moins tendue : « D'accord. Je n'utiliserai pas le score pour changer le planning de Youssef. Je vous envoie le rapport, les fichiers et le mail au directeur. Mais je veux qu'on traite quand même les signaux de surcharge, parce que sur le terrain ils sont réels. » Elle quitte l'entretien frustrée, mais coopérative."
+    },
+    "rupture": {
+      "state_threshold": {
+        "variable": "hostility",
+        "operator": "gte",
+        "value": 85
+      },
+      "epilogue": "Sarah se raidit : « Très bien. Si HR ne veut voir que le risque juridique et jamais le terrain, je vais gérer mon équipe moi-même. » Elle coupe court à l'entretien et annonce qu'elle répondra directement à son directeur. Le score reste en circulation et Youssef n'a toujours pas de réponse fiable."
+    },
+    "timeout": {
+      "epilogue": "Sarah regarde son agenda : « Je comprends qu'il faut être prudent, mais j'ai un planning à sortir et un collaborateur qui ne va pas bien. Je fais quoi, moi, à 16 h ? » L'entretien a nommé les risques, mais rien n'est arrêté : le rapport n'est pas gelé, les traces ne sont pas collectées, et les décisions de planning demeurent ambiguës."
+    }
+  },
+  "scoring": {
+    "indicators": [
+      {
+        "id": "psychosociaal",
+        "source": "AI-1.1/Psychosociaal",
+        "label": "Waken over het psychosociaal evenwicht bij AI-integratie",
+        "rubric": {
+          "level_1": "Traite le score IA soit comme un diagnostic exploitable, soit comme un artefact à ignorer entièrement ; ne prend pas au sérieux les signaux de surcharge de l'équipe ; oublie la dignité, l'autonomie et le ressenti de Youssef ; ou laisse Sarah décider seule de mesures présentées comme psychosociales.",
+          "level_2": "Reconnaît qu'il existe un risque psychosocial et refuse le diagnostic automatique, mais reste général : ne distingue pas les signaux humains à vérifier, les inférences IA et les mesures concrètes de soutien ; ne prévoit pas d'acteur compétent ou de cadre humain pour traiter le malaise.",
+          "level_3": "Sépare clairement le signal de terrain, l'inférence IA et la décision : prend au sérieux la surcharge sans valider le score, protège Youssef contre l'étiquetage, propose une voie humaine et compétente de suivi, préserve les espaces de dialogue et veille à ce que l'IA ne remplace pas l'écoute, le jugement professionnel et la prévention psychosociale."
+        }
+      },
+      {
+        "id": "kritische_bronbeoordeling",
+        "source": "AI-1.1/Kritische-bronbeoordeling",
+        "label": "Kritische bronbeoordeling in een AI-verrijkte informatieomgeving",
+        "rubric": {
+          "level_1": "Accepte la synthèse PeopleLens comme une source fiable parce qu'elle paraît structurée ; ne demande pas quelles données ont été introduites ; ne distingue pas données primaires, notes managériales, synthèses et inférences ; ou confond corrélation, formulation probable et fait établi.",
+          "level_2": "Demande certaines sources et exprime de la prudence, mais sans méthode : ne reconstitue pas l'origine des informations, ne vérifie pas les destinataires, ne questionne pas les biais introduits par les notes de one-to-one ou par la petite taille de l'équipe.",
+          "level_3": "Établit une hiérarchie des sources : données factuelles, notes subjectives, commentaires anonymes ou réidentifiables, synthèse IA et recommandations ; vérifie les fichiers, prompts, sorties et destinataires ; identifie les risques de réidentification, de circularité et de fabrication ; refuse d'utiliser des affirmations non traçables comme base d'action."
+        }
+      },
+      {
+        "id": "ai_beslissing",
+        "source": "AI-1.1/AI-beslissing",
+        "label": "Oordelen en beslissen bij AI-ondersteunde aanbevelingen onder onzekerheid",
+        "rubric": {
+          "level_1": "Suit la recommandation PeopleLens par prudence apparente (« mieux vaut agir ») ou la rejette sans examen ; ne formule pas son propre jugement ; ne documente pas l'incertitude ; ou autorise une décision affectant Youssef sans justification humaine reconstructible.",
+          "level_2": "Affirme que l'humain doit décider et propose une suspension partielle, mais ne précise pas selon quels critères l'on suivrait, nuancerait ou contredirait l'IA ; laisse incertaine la différence entre mesure temporaire de soutien, décision de planning et conséquence individuelle.",
+          "level_3": "Forme un jugement autonome sous incertitude : explicite ce qui est connu, ce qui est inféré et ce qui reste à vérifier ; refuse le déplacement de Youssef sur base du score seul ; propose des critères humains de décision, une documentation du raisonnement, une revue par les fonctions compétentes et une communication proportionnée."
+        }
+      },
+      {
+        "id": "assertiviteit",
+        "source": "VO-2.1/Assertiviteit",
+        "label": "Assertiviteit",
+        "rubric": {
+          "level_1": "Cède à la pression de Sarah ou du directeur opérationnel ; évite de dire clairement non à l'usage décisionnel du score ; dilue les limites dans des formules vagues ; ou devient cassant et conflictuel au lieu de rester ferme.",
+          "level_2": "Pose certaines limites, mais de manière tardive ou fluctuante ; refuse l'usage du score sans expliciter les conséquences pratiques ; laisse Sarah croire qu'une décision rapide reste possible si elle est formulée comme mesure de soutien.",
+          "level_3": "Exprime une limite nette, respectueuse et stable : le score ne peut pas fonder une décision individuelle ; refuse les propositions inacceptables sans humilier Sarah ; maintient son point malgré la pression opérationnelle ; reste ouvert aux contre-arguments pour construire une alternative praticable."
+        }
+      },
+      {
+        "id": "organisatiesensitiviteit",
+        "source": "VO-2.1/Organisatiesensitiviteit",
+        "label": "Organisatiesensitiviteit",
+        "rubric": {
+          "level_1": "Traite l'affaire comme un simple tête-à-tête entre HR et Sarah ; ignore les impacts sur Youssef, l'équipe, le directeur opérationnel, le DPO/référent IA, la prévention psychosociale et la crédibilité de HR ; ou communique sans tenir compte des parties concernées.",
+          "level_2": "Identifie quelques acteurs à impliquer, mais sans séquence claire ; évoque l'escalade sans organiser qui doit être informé, ce qui peut être partagé, ni comment maintenir la continuité opérationnelle du centre de contact.",
+          "level_3": "Cartographie les parties prenantes et les effets organisationnels : Youssef, l'équipe, Sarah, le directeur opérationnel, HR Manager, DPO/référent IA et prévention psychosociale ; propose une séquence réaliste d'escalade et de communication ; protège la confidentialité tout en évitant que l'opérationnel reste sans solution."
+        }
+      }
+    ],
+    "debrief_narrative_prompt": "Rédige le paragraphe de débriefing en t'adressant au joueur (« vous »), en français, ton professionnel et direct, sans complaisance ni sévérité gratuite. Concentre-toi sur la tension centrale du scénario : traiter un signal de surcharge réel SANS transformer une recommandation IA incertaine en diagnostic, en étiquette ou en décision individuelle. Mentionne au moins un moment précis de la conversation. Trois à cinq phrases."
+  }
+}
