@@ -8,17 +8,39 @@ function show(name) {
   screens.forEach((s) => $(`screen-${s}`).classList.toggle("hidden", s !== name));
 }
 
-async function api(path, opts = {}) {
-  const res = await fetch(path, {
-    headers: { "Content-Type": "application/json" },
-    ...opts,
-  });
-  if (!res.ok) {
-    let detail = res.statusText;
-    try { detail = (await res.json()).detail || detail; } catch {}
-    throw new Error(detail);
+const LLM_UI_TIMEOUT_MS = 60000;
+const SLOW_HINT_MS = 10000;
+
+/* UI-side timeout only (no server-side timeout, per spec scope).
+   `timeoutMs` aborts the request; `onSlow` fires once after 10 s if the
+   response has not arrived (progress feedback). */
+async function api(path, opts = {}, { timeoutMs = 0, onSlow = null } = {}) {
+  const ctrl = timeoutMs ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  const slowTimer = onSlow ? setTimeout(onSlow, SLOW_HINT_MS) : null;
+  try {
+    const res = await fetch(path, {
+      headers: { "Content-Type": "application/json" },
+      ...opts,
+      signal: ctrl ? ctrl.signal : undefined,
+    });
+    if (!res.ok) {
+      let detail = res.statusText;
+      try { detail = (await res.json()).detail || detail; } catch {}
+      throw new Error(detail);
+    }
+    return res.json();
+  } catch (e) {
+    if (e.name === "AbortError") {
+      const err = new Error("timeout");
+      err.isTimeout = true;
+      throw err;
+    }
+    throw e;
+  } finally {
+    if (timer) clearTimeout(timer);
+    if (slowTimer) clearTimeout(slowTimer);
   }
-  return res.json();
 }
 
 /* ---------------- home ---------------- */
@@ -115,21 +137,31 @@ function addMsg(kind, text, who) {
   return div;
 }
 
-$("chat-form").onsubmit = async (ev) => {
+$("chat-form").onsubmit = (ev) => {
   ev.preventDefault();
   const input = $("chat-input");
   const text = input.value.trim();
-  if (!text || !state.sessionId) return;
+  if (!text || !state.sessionId || sessionLocked) return;
   input.value = "";
+  addMsg("player", text);
+  sendTurn(text);
+};
+
+async function sendTurn(text) {
   $("chat-send").disabled = true;
   $("session-error").classList.add("hidden");
-  addMsg("player", text);
   const pending = addMsg("system", `${state.npcName} is thinking…`);
   try {
-    const r = await api(`/api/sessions/${state.sessionId}/turn`, {
-      method: "POST",
-      body: JSON.stringify({ message: text }),
-    });
+    const r = await api(
+      `/api/sessions/${state.sessionId}/turn`,
+      { method: "POST", body: JSON.stringify({ message: text }) },
+      {
+        timeoutMs: LLM_UI_TIMEOUT_MS,
+        onSlow: () => {
+          pending.textContent = `${state.npcName} is still thinking — long replies can take a while…`;
+        },
+      }
+    );
     pending.remove();
     addMsg("npc", r.npc_message);
     setTurn(r.turn);
@@ -141,15 +173,24 @@ $("chat-form").onsubmit = async (ev) => {
     }
   } catch (e) {
     pending.remove();
-    $("session-error").textContent = e.message;
-    $("session-error").classList.remove("hidden");
+    if (e.isTimeout) {
+      const div = addMsg("system", `${state.npcName} is not responding — retry? `);
+      const btn = document.createElement("button");
+      btn.className = "btn-primary";
+      btn.textContent = "Retry";
+      btn.onclick = () => { div.remove(); sendTurn(text); };
+      div.appendChild(btn);
+    } else {
+      $("session-error").textContent = e.message;
+      $("session-error").classList.remove("hidden");
+    }
   } finally {
     if (!sessionLocked) {
       $("chat-send").disabled = false;
-      input.focus();
+      $("chat-input").focus();
     }
   }
-};
+}
 
 let sessionLocked = false;
 
@@ -185,7 +226,10 @@ async function openDebrief() {
 let chart = null;
 
 async function showDebrief() {
-  const d = await api(`/api/sessions/${state.sessionId}/debrief`);
+  const d = await api(`/api/sessions/${state.sessionId}/debrief`, {}, {
+    timeoutMs: LLM_UI_TIMEOUT_MS,
+    onSlow: () => addMsg("system", "Still preparing the debrief (scoring + narrative)…"),
+  });
 
   const outcomeLabel = { success: "Success", rupture: "Rupture", timeout: "Time ran out" }[d.outcome];
   $("debrief-outcome").innerHTML =
