@@ -22,7 +22,13 @@ def scenarios():
 
 
 def test_all_included_scenarios_valid(scenarios):
-    assert len(scenarios) == 3
+    assert {
+        "shortlist_92",
+        "shortlist_92_en",
+        "score_rouge",
+        "avertissement_fantome",
+    }.issubset(scenarios)
+    assert scenarios["shortlist_92_en"]["meta"]["language"] == "en"
 
 
 def test_missing_required_section_fails(schema, scenarios):

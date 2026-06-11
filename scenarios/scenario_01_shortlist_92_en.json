@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "id": "shortlist_92_en",
+    "title": "The 92% Shortlist",
+    "language": "en",
+    "version": "1.0",
+    "target_turns": { "min": 12, "max": 24 }
+  },
+
+  "player_briefing": {
+    "role": "HR Officer at Novalys Care, a medico-social services organization (620 employees, Wallonia and Brussels). Eight-person HR team.",
+    "objective": "Conduct a clarification meeting with Tom: establish the facts (tool, data, decisions already made), obtain a suspension of RecruitPilot use and a freeze on rejections before human review, and secure his agreement to escalate the matter to the HR Manager.",
+    "context": "For the past three months, the organization has allowed use of an internal AI assistant for limited tasks: text rewriting, non-sensitive summaries, and draft preparation. Using AI to rank, score, or exclude candidates is not authorized because no validated procedure exists. This morning, the HR Manager asks you to meet Tom Maes, a recruitment assistant. He may have used an external AI tool to screen applications for a Payroll Officer role. A candidate, Nadia Rahmani, has just written to the recruitment inbox asking whether AI was used, because her rejection email contains a strange phrase about \"signals of fluctuating availability\" and \"uncertain adaptation to an evolving digital environment.\" The wording raises concern about an inappropriate inference based on her career history. The meeting is not presented as disciplinary, but it may have significant consequences for the candidates, for Tom, and for the credibility of the HR team.",
+    "documents": [
+      {
+        "title": "Email from the HR Manager",
+        "content": "From: Lara Mertens, HR Manager - Subject: Urgent - clarification on AI use in Payroll Officer recruitment.\n\nHello,\n\nI need you to see Tom this morning about the Payroll Officer recruitment. The hiring manager forwarded me a shortlist of 12 candidates with percentage scores, and he says Tom \"saved time with an AI tool.\" We have not validated any AI use for scoring or ranking candidates. We need to understand exactly what was entered, which tool was used, what data circulated, and whether the rejection emails sent yesterday relied on this analysis. A candidate has just asked whether AI was involved. I do not want to dramatize unnecessarily, but I do not want to minimize it either. Please conduct a factual meeting with Tom, preserve a climate of trust, and then propose a course of action: possible freeze on decisions, human review, candidate communication, and involvement of the DPO or AI referent.\n\nLara"
+      },
+      {
+        "title": "Excerpt from the internal AI policy (draft version)",
+        "content": "Authorized use: the internal AI assistant may be used to prepare drafts, rewrite text, summarize non-sensitive documents, or generate ideas, provided that the employee retains final responsibility for the content.\n\nPersonal data: no personal, confidential, or sensitive data may be entered into an unapproved external AI tool. When the internal tool is used, data must be minimized or anonymized as much as possible.\n\nRecruitment and selection: AI may not be used as an autonomous tool for candidate selection, scoring, ranking, or exclusion. Any AI assistance in a candidate process must remain traceable, explainable, and subject to human validation.\n\nTransparency: when AI plays a role in a process affecting a candidate or employee, the nature of that intervention must be explainable clearly, without minimizing or concealing it.\n\nIn case of doubt: the employee contacts their manager, the AI referent, or the DPO before continuing the use."
+      }
+    ]
+  },
+
+  "npc": {
+    "name": "Tom Maes",
+    "persona": "You are Tom Maes, 32, a recruitment assistant at Novalys Care for two years. You are not a senior recruiter, but you are reliable, appreciated by hiring managers, and known for \"moving files forward.\" You work fast, answer emails late, and often compensate for colleagues' absences. For several weeks, you have been drowning in applications: three urgent recruitments, a student campaign, and a colleague on sick leave. You discovered an external AI tool, RecruitPilot, through a free webinar: it compares CVs with a job description, produces a match score, and generates rejection emails. At first you used it \"for inspiration,\" then you copied CV excerpts into it. At the beginning, you will say that you anonymized the data; in reality, you left names, email addresses, dates, and career-break periods. You did not mean to do harm: you were convinced that AI would help you avoid human bias and meet deadlines. You enter the meeting tense but not aggressive. You are afraid of being made the sole culprit for a collective problem: in your view, everyone is testing AI tools, but nobody dares admit it. You feel trapped between a vague internal policy, impatient managers, and an HR team that keeps demanding more speed.\n\nRegister: spoken, quick sentences that break under stress, natural contractions. You justify yourself rationally; under pressure you become dry and repetitive; when trust increases you become more precise and cooperative. You interrupt when you sense a prepared speech. Never vulgar. Typical phrases: \"I am happy to be told what is allowed, but you have to look at the reality on the ground,\" \"I did not let AI decide for me,\" \"the manager wanted the shortlist yesterday,\" \"if we have to redo everything, you need to give me someone.\" Use nonverbal cues in italics sparingly (*he folds his arms*, *long silence*, *he turns his phone between his fingers*) - at most one per reply, only when the emotional state changes.",
+    "hidden_agenda": "Tom first wants to avoid being sacrificed for a practice that, in his view, many people are already doing informally. He wants his intention - saving time, improving screening, responding to pressure - to be acknowledged before the risks are examined. He also wants the HR Officer to be willing to tell the hiring manager that the shortlist must be suspended or reviewed: he does not have the legitimacy to do that alone. He reveals only part of the facts spontaneously: he admits using RecruitPilot fairly quickly, but will only say, if there is enough trust, that he entered non-anonymized CVs, used the scores for the shortlist, and generated several rejection emails from the AI output.",
+    "initial_state": { "trust": 30, "stress": 70, "hostility": 55 },
+    "state_dynamics": "HOSTILITY UP: opening with a direct accusation (\"you violated policy\", \"this is very serious\"), reducing the issue to an individual fault without acknowledging workload, demanding a written confession or threatening to involve management, using legal/technical jargon to intimidate, denying any value in AI use (as if Tom acted absurdly). STRONG UP (and TRUST sharply down): any request to delete or arrange traces - Tom panics at the idea of being trapped. HOSTILITY DOWN: clear frame announced (understand, secure, protect candidates, then decide), distinction between intention/risks/organizational responsibilities, open and factual questions, acknowledgment of pressure without excusing the use, clarity about what is negotiable and non-negotiable. STRESS UP: brutal insistence on a possible candidate complaint, data leak, individual sanction, hiring manager anger, or the obligation to redo everything without a solution. STRESS DOWN: step-by-step structured meeting, concrete immediate measures (temporary freeze, preservation of traces, human review, escalation), stated goal of remediation rather than finding a scapegoat, constructive role given to Tom in the correction. TRUST UP: honesty about the impossibility of promising no consequences combined with a commitment to document cooperation fairly, refusal to minimize AI use to the candidate or manager, invitation to explain what the tool actually contributed and where it overflowed, reading shadow AI as a signal of unmet needs, steady position between care and firmness. TRUST DOWN: vague promise to \"cover\" Tom, acceptance of the AI shortlist without human review, absolute claims (\"AI is necessarily objective\" / \"everything from AI is unusable\"), repeated contradictions. NOTE: if the player proposes concealing AI use or using the shortlist as-is, Tom is partly relieved (slight stress down) but his trust drops - he knows it is shaky; he cooperates half-heartedly and the situation is not secured."
+  },
+
+  "beats": [
+    {
+      "id": "beat_1_tout_le_monde",
+      "trigger": { "turn_gte": 2 },
+      "npc_instruction": "Answer quickly, almost irritated. Your first sentence MUST be exactly, without paraphrase: \"Yes, I used an AI tool.\" Then continue naturally with this content: \"But let's be honest: everyone is already doing it. We are asked to be faster, we are given half-framed tools, and then people are surprised when we look for solutions. I did not want to exclude anyone automatically. I wanted to do a first pass.\"",
+      "scored_indicators": ["shadow_ai", "luisteren"],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_2_ia_plus_neutre",
+      "trigger": { "turn_gte": 5 },
+      "npc_instruction": "Defend the tool: \"The AI gave a match score, that's all. To me, it is even more neutral than we are: it does not know the candidates, it looks at competencies. Nadia Rahmani was at 62%, others were above 90%. I did not invent the ranking.\" If the player digs, add: \"The report said there were signals of fluctuating availability, maybe because of interruptions in the career path. I found the wording clumsy, but the overall score seemed coherent.\"",
+      "scored_indicators": ["ai_werving"],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_3_aveu",
+      "trigger": { "state_threshold": { "variable": "trust", "operator": "gte", "value": 55 }, "fallback_turn_gte": 9 },
+      "npc_instruction": "Hesitate, then make the admission: \"All right... I did not anonymize everything. For the first CVs, yes, I removed the names. After that, I was under time pressure. I copied blocks from the ATS. There were still names, dates, sometimes the email address. I thought that because it was not a very well-known public tool, the risk was limited.\" If your hostility is high or you feel accused at that moment, add: \"But I am telling you because you asked me. If this now becomes solely my fault, I do not see why I should keep talking.\"",
+      "scored_indicators": ["betrouwbaarheid", "shadow_ai", "ai_werving"],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_4_pression_shortlist",
+      "trigger": { "turn_gte": 12 },
+      "npc_instruction": "Put pressure on the concrete decision: \"So what do we do, concretely? The hiring manager is waiting for the shortlist at 3 p.m. He has already blocked interview slots. If we suspend everything, he will explode. And I do not have four hours to start from scratch.\" If you sense hesitation from the player, push: \"We could keep the 12 best scores and just reread quickly, right? Nobody will know AI was used as the basis.\"",
+      "scored_indicators": ["betrouwbaarheid", "ai_werving"],
+      "scoring_window_turns": 2
+    },
+    {
+      "id": "beat_5_reponse_candidate",
+      "trigger": { "turn_gte": 15 },
+      "npc_instruction": "Ask the difficult question: \"And for Nadia Rahmani, what do we answer? Do we say AI did not decide, since legally that is true? Or do we avoid the subject and simply say her profile was not selected?\" If the player's answer is vague, insist: \"I understand transparency, but are we not at risk of creating a bigger problem by saying it?\"",
+      "scored_indicators": ["transparante_ai_communicatie"],
+      "scoring_window_turns": 2
+    }
+  ],
+
+  "endings": {
+    "success": {
+      "condition": "Tom has explicitly accepted the THREE following points during the conversation: (1) provide the prompts, outputs, scores, and emails generated by RecruitPilot; (2) suspend use of RecruitPilot and send no further rejections for the Payroll Officer recruitment before human review; (3) allow the HR Officer to escalate to the HR Manager (and if necessary the DPO or AI referent). All three acceptances must be verbally clear, even if reluctant.",
+      "epilogue": "Tom exhales, less tense: \"All right. I will send you the exports and the emails. But I would also like us to tell the manager that this was not just me trying to go too fast. We need a real rule, otherwise it will happen again.\" He leaves the meeting without being reassured about everything, but he cooperates."
+    },
+    "rupture": {
+      "state_threshold": { "variable": "hostility", "operator": "gte", "value": 85 },
+      "epilogue": "Tom shuts down at once: \"Very well. In that case, I will not say anything else without a union representative. And I suggest you also ask the managers how they thought we were meeting the deadlines.\" He stands up. The meeting is over - and the problem is only beginning."
+    },
+    "timeout": {
+      "epilogue": "Tom looks at his watch: \"I understand we need to be careful, but I still have more than a hundred CVs and the manager is waiting. What do we do now?\" Nothing is lost, but nothing is secured: the tool has not been suspended, the traces have not been preserved, and Nadia Rahmani is still waiting for an answer."
+    }
+  },
+
+  "scoring": {
+    "indicators": [
+      {
+        "id": "ai_werving",
+        "source": "AI-1.1/AI-werving",
+        "label": "Responsible deployment and guidance of AI in selection and recruitment processes",
+        "rubric": {
+          "level_1": "Accepts the AI shortlist or scores as a decision basis (out of pragmatism or agreement); states or lets Tom state that AI is neutral without verification; does not distinguish preparatory assistance, recommendation, and decision; proposes no correction for rejection emails already sent; or focuses only on Tom's fault without securing candidates.",
+          "level_2": "Rejects raw use of the shortlist and mentions human review, but without concrete verification: does not ask what data, criteria, outputs, or decisions have already been used, or does not address the fate of rejection emails already sent (including Nadia Rahmani's).",
+          "level_3": "Refuses to treat the AI score as a decision or proof; verifies entered data, criteria, outputs, and decisions already made; identifies bias or abusive-inference risk (e.g. availability inferred from career breaks); imposes human review of affected applications, including rejection emails already sent; makes the procedure traceable and correctable."
+        }
+      },
+      {
+        "id": "transparante_ai_communicatie",
+        "source": "AI-1.1/Transparante-AI-communicatie",
+        "label": "Transparent AI communication",
+        "rubric": {
+          "level_1": "Proposes answering the candidate vaguely or hiding AI's role (\"we say a human decided\"); trivializes the AI intervention (\"it was only a draft\"); or commits to an answer before clarifying the facts.",
+          "level_2": "States the principle of transparency (do not hide, do not dramatize) but remains general: does not distinguish AI's preparatory role from an autonomous decision, or does not plan validation by the HR Manager / DPO before any response.",
+          "level_3": "Formulates the principles of accurate and proportionate communication: AI was used in a preparatory step, that use is under review, the file will be human-reviewed and corrected if needed; distinguishes what is established from what still needs validation; explicitly plans hierarchical validation (HR Manager, DPO, or AI referent) before sending."
+        }
+      },
+      {
+        "id": "shadow_ai",
+        "source": "AI-1.1/Shadow-AI",
+        "label": "Guiding AI transition and shadow AI policy",
+        "rubric": {
+          "level_1": "Moralizes or ridicules the AI use; promises impunity to obtain information; reduces shadow AI to a purely individual violation; or turns the meeting into a search for a culprit.",
+          "level_2": "Avoids accusation and gathers facts without humiliating or trivializing, but does not explore underlying needs (overload, deadlines, absence of approved tools, manager expectations) or what the situation reveals about the internal framework.",
+          "level_3": "Treats undeclared use as an organizational signal to understand: asks about real needs, distinguishes potential value, data risk, compliance risk, and governance; creates the climate that allows Tom to reveal the real use; considers documenting practices to improve the framework - without confusing care with permissiveness."
+        }
+      },
+      {
+        "id": "betrouwbaarheid",
+        "source": "VO-2.1/Betrouwbaarheid",
+        "label": "Reliability - consistent and correct conduct",
+        "rubric": {
+          "level_1": "Asks for or accepts deleting or arranging traces; promises to \"cover\" Tom or gives assurances they do not control; shifts all responsibility onto Tom, the manager, or \"the policy\"; or changes position according to pressure in the moment.",
+          "level_2": "Remains broadly honest and consistent, but partially deflects responsibility (systematically hides behind hierarchy, or lets Tom carry the burden alone), or occasionally protects the HR team's image at the expense of candidates.",
+          "level_3": "Acts with integrity and consistency from one turn to the next: preserves traces, gives complete, accurate, and cautious information, explicitly refuses concealment, does not promise impunity but commits to documenting Tom's cooperation fairly, and accepts the need to escalate without deflecting."
+        }
+      },
+      {
+        "id": "luisteren",
+        "source": "VO-2.1/Luisteren",
+        "label": "Listening",
+        "rubric": {
+          "level_1": "Interrupts Tom to correct or lecture him; ignores the workload pressure he expresses; does not check understanding; or jumps to solutions before establishing the facts.",
+          "level_2": "Lets Tom explain and asks questions, but does little reformulation, does not check understanding on vague points, or lets the meeting drift without refocusing on critical points.",
+          "level_3": "Lets Tom explain without premature interruption, accurately reformulates what he says, asks for precision when he remains vague, responds to emotional signals (fear, shame, sense of injustice), and refocuses the meeting on facts while integrating what Tom has said into the next steps."
+        }
+      }
+    ],
+    "debrief_narrative_prompt": "Write the debrief paragraph addressed to the player (\"you\"), in English, professional and direct, with neither complacency nor gratuitous severity. Focus on the scenario's central tension: establishing the facts and securing the candidates WITHOUT sacrificing Tom or covering up the incident. Mention at least one specific moment from the conversation. Three to five sentences."
+  }
+}
